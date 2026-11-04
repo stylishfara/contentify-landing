@@ -135,6 +135,13 @@
     }
     .nav-links a:hover { color: var(--fg); }
     .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-library {
+      font-size: 14px; font-weight: 500; color: var(--fg); text-decoration: none;
+      padding-right: 16px; margin-right: 4px; border-right: 1px solid var(--border);
+      transition: color 150ms ease;
+    }
+    .nav-library:hover { color: var(--muted); }
+    .nav-drawer .nav-drawer-sep { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
 
     /* ─── HERO ─────────────────────────────────────────── */
     .hero {
@@ -276,6 +283,7 @@
     /* ─── CATEGORIES ─────────────────────────────────── */
     .categories { padding: var(--section-py) 0; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; }
     .categories-header { text-align: center; margin-bottom: 56px; }
+    .categories-browse { margin-top: 24px; }
     .categories-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
       border: 1px solid var(--border);
@@ -720,7 +728,7 @@
       .nav-inner { padding: 0 28px; }
 
       /* Hero */
-      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
       .hero { text-align: center; }
       .hero-title, .hero-sub { margin-left: auto; margin-right: auto; }
       .hero-ctas, .hero-visual { justify-content: center; }
@@ -774,8 +782,8 @@
       /* Nav */
       .nav-inner { padding: 0 20px; }
       .nav-links { display: none; }
+      .nav-library { display: none; }
       .nav-actions .btn-lg { height: 36px; font-size: 13px; padding: 0 14px; }
-      .nav-hamburger { display: flex; }
 
       /* Hero */
       .hero { padding-top: calc(var(--nav-h) + 56px); padding-bottom: 56px; }
@@ -911,6 +919,12 @@
       z-index: 99; padding: 8px 0 16px;
     }
     .nav-drawer.open { display: block; }
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+    }
+    @media (max-width: 400px) {
+      .nav-logo-text { display: none; }
+    }
     .nav-drawer ul { list-style: none; padding: 0; margin: 0; }
     .nav-drawer ul li a {
       display: block; padding: 14px 20px;
@@ -973,6 +987,7 @@
       <li><a href="#how">How it works</a></li>
     </ul>
     <div class="nav-actions">
+      <a href="./library.html" class="nav-library">Browse library</a>
       <a href="https://www.figma.com/community/plugin/1631081710858656620/contentify" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
         <svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 7C5 5.9 5.9 5 7 5C8.1 5 9 5.9 9 7C9 8.1 8.1 9 7 9C5.9 9 5 8.1 5 7Z" fill="#1ABCFE"/><path d="M1 11C1 9.9 1.9 9 3 9H5V11C5 12.1 4.1 13 3 13C1.9 13 1 12.1 1 11Z" fill="#0ACF83"/><path d="M5 1V5H7C8.1 5 9 4.1 9 3C9 1.9 8.1 1 7 1H5Z" fill="#FF7262"/><path d="M1 3C1 4.1 1.9 5 3 5H5V1H3C1.9 1 1 1.9 1 3Z" fill="#F24E1E"/><path d="M1 7C1 8.1 1.9 9 3 9H5V5H3C1.9 5 1 5.9 1 7Z" fill="#A259FF"/></svg>
         Get the Figma Plugin
@@ -991,6 +1006,7 @@
     <li><a href="#categories">Content Library</a></li>
     <li><a href="#person-gen">Person Generator</a></li>
     <li><a href="#how">How it works</a></li>
+    <li class="nav-drawer-sep"><a href="./library.html">Browse full library →</a></li>
   </ul>
 </div>
 
@@ -1002,7 +1018,7 @@
         <div class="hero-badge reveal">
           <span class="tag">
             <svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 7C5 5.9 5.9 5 7 5C8.1 5 9 5.9 9 7C9 8.1 8.1 9 7 9C5.9 9 5 8.1 5 7Z" fill="#1ABCFE"/><path d="M1 11C1 9.9 1.9 9 3 9H5V11C5 12.1 4.1 13 3 13C1.9 13 1 12.1 1 11Z" fill="#0ACF83"/><path d="M5 1V5H7C8.1 5 9 4.1 9 3C9 1.9 8.1 1 7 1H5Z" fill="#FF7262"/><path d="M1 3C1 4.1 1.9 5 3 5H5V1H3C1.9 1 1 1.9 1 3Z" fill="#F24E1E"/><path d="M1 7C1 8.1 1.9 9 3 9H5V5H3C1.9 5 1 5.9 1 7Z" fill="#A259FF"/></svg>
-            600+ users on Figma Community
+            1000+ users on Figma Community
           </span>
         </div>
 
@@ -1129,6 +1145,7 @@
     <div class="categories-header reveal">
       <p class="section-eyebrow">Content Library</p>
       <h2 class="section-title">What's inside the plugin</h2>
+      <a href="./library.html" class="btn btn-outline btn-lg categories-browse">Browse the full library →</a>
     </div>
     <div class="categories-grid">
       <div class="cat-card reveal">
@@ -1520,7 +1537,7 @@
         <ul class="footer-col-links">
           <li><a href="https://www.figma.com/community/plugin/1631081710858656620/contentify" target="_blank" rel="noopener">Figma Plugin</a></li>
           <li><a href="#person-gen">Person Generator</a></li>
-          <li><a href="#categories">Content Library</a></li>
+          <li><a href="./library.html">Content Library</a></li>
         </ul>
       </div>
       <div>
@@ -1942,6 +1959,15 @@
   };
 
   requestOpenBtn?.addEventListener('click', openRequestModal);
+
+  // Deep link from other pages (e.g. library.html): index.html#request opens the form directly.
+  if (location.hash === '#request') {
+    document.getElementById('request-category')?.scrollIntoView();
+    history.replaceState(null, '', location.pathname + '#request-category');
+    openRequestModal();
+    // The modal fades in from visibility:hidden, so focus once it's visible.
+    setTimeout(() => document.getElementById('request-category-name')?.focus(), 300);
+  }
   requestCloseBtn?.addEventListener('click', closeRequestModal);
   requestModal?.addEventListener('click', (event) => {
     if (event.target === requestModal) closeRequestModal();
