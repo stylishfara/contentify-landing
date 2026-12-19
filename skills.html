@@ -175,9 +175,9 @@
     .illo-check { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: #fff; background: linear-gradient(150deg, #6EE7B7, #10B981 50%, #065F46); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4); }
     @keyframes illoFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
     .illo .delay-1 { animation-delay: -1.5s; } .illo .delay-2 { animation-delay: -3s; } .illo .delay-3 { animation-delay: -4.5s; }
-    .illo-dash { stroke-dasharray: 4 5; animation: illoDash 1.6s linear infinite; }
-    @keyframes illoDash { to { stroke-dashoffset: -18; } }
-    @media (prefers-reduced-motion: reduce) { .illo-card, .illo-term, .illo-dash { animation: none; } }
+    .illo-beam { stroke-dasharray: 14 120; stroke-dashoffset: 14; opacity: 0.9; filter: drop-shadow(0 0 3px rgba(99,102,241,0.6)); animation: illoBeam 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    @keyframes illoBeam { 0% { stroke-dashoffset: 14; opacity: 0; } 10% { opacity: 0.9; } 85% { opacity: 0.9; } 100% { stroke-dashoffset: -100; opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .illo-card, .illo-term { animation: none; } .illo-beam { display: none; } }
     /* INSTALL STEPS */
     /* Steps run flush between the page guide lines (container padding is 40px) */
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 48px -40px 0; }
@@ -455,18 +455,28 @@
             <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
           </div>
           <svg class="illo-lines" viewBox="0 0 520 440" fill="none">
-            <g stroke="#C7D2FE" stroke-width="1.5" stroke-linejoin="round">
-              <path class="illo-dash" d="M260 164 V134 A24 24 0 0 0 236 110 H179 A24 24 0 0 1 155 86 V72"/>
-              <path class="illo-dash" d="M316 220 H406 A24 24 0 0 0 430 196 V151"/>
-              <path class="illo-dash" d="M204 220 H187 A17 17 0 0 0 170 237 A17 17 0 0 1 153 254 H139"/>
-              <path class="illo-dash" d="M260 276 V281 A24 24 0 0 0 284 305 H378 A24 24 0 0 1 402 329 V333"/>
-              <path class="illo-dash" d="M260 276 V281 A24 24 0 0 1 236 305 H121 A24 24 0 0 0 97 329 V360"/>
+            <defs>
+              <marker id="illo-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                <path d="M2 1.5 L8 5 L2 8.5" fill="none" stroke="#A5B4FC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <linearGradient id="illo-beam-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6366F1" stop-opacity="0"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+            </defs>
+            <g stroke="#DDE3FB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M260 164 V134 A24 24 0 0 0 236 110 H179 A24 24 0 0 1 155 86 V78" marker-end="url(#illo-arrow)"/>
+              <path d="M316 220 H406 A24 24 0 0 0 430 196 V157" marker-end="url(#illo-arrow)"/>
+              <path d="M204 220 H187 A17 17 0 0 0 170 237 A17 17 0 0 1 153 254 H145" marker-end="url(#illo-arrow)"/>
+              <path d="M260 276 V281 A24 24 0 0 0 284 305 H378 A24 24 0 0 1 402 329 V327" marker-end="url(#illo-arrow)"/>
+              <path d="M260 276 V281 A24 24 0 0 1 236 305 H121 A24 24 0 0 0 97 329 V354" marker-end="url(#illo-arrow)"/>
+            </g>
+            <g stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path class="illo-beam" style="animation-delay:0.0s" pathLength="100" d="M260 164 V134 A24 24 0 0 0 236 110 H179 A24 24 0 0 1 155 86 V78"/>
+              <path class="illo-beam" style="animation-delay:-0.5s" pathLength="100" d="M316 220 H406 A24 24 0 0 0 430 196 V157"/>
+              <path class="illo-beam" style="animation-delay:-1.0s" pathLength="100" d="M204 220 H187 A17 17 0 0 0 170 237 A17 17 0 0 1 153 254 H145"/>
+              <path class="illo-beam" style="animation-delay:-1.5s" pathLength="100" d="M260 276 V281 A24 24 0 0 0 284 305 H378 A24 24 0 0 1 402 329 V327"/>
+              <path class="illo-beam" style="animation-delay:-2.0s" pathLength="100" d="M260 276 V281 A24 24 0 0 1 236 305 H121 A24 24 0 0 0 97 329 V354"/>
             </g>
             <g fill="#fff" stroke="#6366F1" stroke-width="1.5">
               <circle cx="260" cy="164" r="4"/><circle cx="316" cy="220" r="4"/><circle cx="204" cy="220" r="4"/><circle cx="260" cy="276" r="4"/>
-            </g>
-            <g fill="#6366F1">
-              <circle cx="155" cy="72" r="3.5"/><circle cx="430" cy="151" r="3.5"/><circle cx="139" cy="254" r="3.5"/><circle cx="402" cy="333" r="3.5"/><circle cx="97" cy="360" r="3.5"/>
             </g>
           </svg>
           <div class="illo-card" style="left:12%;top:6%"><span class="d-icon" style="--c1:#A5B4FC;--c2:#6366F1;--c3:#312E81">L</span><div><b>lume-design-system</b><small>Design · 2 files</small></div></div>
