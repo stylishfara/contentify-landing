@@ -197,20 +197,28 @@
     render();
   });
 
+  var ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
   function card(s) {
     var c = el('a', 'card');
     c.href = '#' + s.slug;
-    c.appendChild(el('span', 'card-name', s.name));
-    c.appendChild(el('span', 'card-desc', s.description));
-    var foot = el('div', 'card-foot');
-    var meta = el('div', 'card-meta');
-    meta.appendChild(el('span', 'chip', plural(s.files.length, 'file')));
-    if (s.manual) meta.appendChild(el('span', 'chip', 'Run by name'));
-    foot.appendChild(meta);
-    foot.appendChild(el('span', 'card-open', 'View →'));
-    c.appendChild(foot);
+    var top = el('div', 'card-top');
+    var icon = el('span', 'd-icon', s.name.charAt(0));
+    icon.setAttribute('aria-hidden', 'true');
+    top.appendChild(icon);
+    var titles = el('div', 'card-titles');
+    titles.appendChild(el('span', 'card-name', s.name));
+    var bits = [s.author || 'Francis Fara', plural(s.files.length, 'file')];
+    if (s.manual) bits.push('Run by name');
+    titles.appendChild(el('span', 'card-meta', bits.join(' · ')));
+    top.appendChild(titles);
+    var arrow = el('span', 'card-arrow');
+    arrow.innerHTML = ARROW;
+    top.appendChild(arrow);
+    c.appendChild(top);
+    c.appendChild(el('p', 'card-desc', s.description));
     return c;
   }
+
   function matches(s) {
     if (state.cat !== 'all' && s.category !== state.cat) return false;
     if (!state.q) return true;
@@ -274,7 +282,7 @@
 
   function openDetail(s) {
     current = s;
-    document.title = s.name + ' — Claude Skills';
+    document.title = s.name + ' — Skills';
     $('crumb-name').textContent = s.name;
     $('d-icon').textContent = s.name.charAt(0);
     $('d-name').textContent = s.name;
