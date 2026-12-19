@@ -2,8 +2,6 @@
 window.SKILLS_DATA = {
   "categories": [
     "Design",
-    "Motion",
-    "Visuals",
     "Security & shipping"
   ],
   "skills": [
@@ -19,7 +17,7 @@ window.SKILLS_DATA = {
           "size": 5867
         }
       ],
-      "zipSize": 2980
+      "zipSize": 2878
     },
     {
       "slug": "design-tokens",
@@ -37,7 +35,7 @@ window.SKILLS_DATA = {
           "size": 26678
         }
       ],
-      "zipSize": 11512
+      "zipSize": 11282
     },
     {
       "slug": "shadcn-new-patterns",
@@ -51,7 +49,7 @@ window.SKILLS_DATA = {
           "size": 35543
         }
       ],
-      "zipSize": 10982
+      "zipSize": 10866
     },
     {
       "slug": "audit-design-system",
@@ -65,7 +63,7 @@ window.SKILLS_DATA = {
           "size": 10482
         }
       ],
-      "zipSize": 4535
+      "zipSize": 4419
     },
     {
       "slug": "prototype",
@@ -83,7 +81,7 @@ window.SKILLS_DATA = {
           "size": 7548
         }
       ],
-      "zipSize": 6998
+      "zipSize": 6902
     },
     {
       "slug": "learn-taste",
@@ -97,13 +95,13 @@ window.SKILLS_DATA = {
           "size": 9316
         }
       ],
-      "zipSize": 4241
+      "zipSize": 4141
     },
     {
       "slug": "motion-design",
       "name": "motion-design",
       "description": "Applies motion design principles to create emotionally-driven, technically sound animations and transitions. Provides timing, easing, choreography, and Disney animation principles adapted for UI. Use when creating animations, transitions, micro-interactions, loading states, page transitions, scroll-triggered effects, or any motion work. Works with CSS, Framer Motion, GSAP, Lottie, Spring, or any animation system.",
-      "category": "Motion",
+      "category": "Design",
       "manual": false,
       "files": [
         {
@@ -175,13 +173,13 @@ window.SKILLS_DATA = {
           "size": 2709
         }
       ],
-      "zipSize": 28933
+      "zipSize": 28461
     },
     {
       "slug": "website-walkthrough",
       "name": "website-walkthrough",
       "description": "Turn a public website into a short motion design walkthrough video (MP4 with a generated music bed and sound effects, no voice). Use when Francis asks to make a motion presentation, walkthrough video, promo reel, showcase or \"video tour\" of a website or web app from its URL. Captures screenshots with Playwright, plans a storyboard, animates it with Remotion and renders the video.",
-      "category": "Motion",
+      "category": "Design",
       "manual": false,
       "files": [
         {
@@ -257,13 +255,13 @@ window.SKILLS_DATA = {
           "size": 285
         }
       ],
-      "zipSize": 26460
+      "zipSize": 25798
     },
     {
       "slug": "snap",
       "name": "snap",
       "description": "Turn a website, part of a web page, or a code snippet into polished social media images. Captures the screenshot, places it on a styled background with optional window frame, caption and footer, and exports square, portrait, landscape or story sizes. Includes a library of saved image backgrounds (\"template\") and lets new ones be saved. Use when Francis asks to screenshot a site, section, component or code for a post, or says things like \"make this into a post\", \"snap this code for LinkedIn\", \"social image of my homepage\", \"use a template bg\".",
-      "category": "Visuals",
+      "category": "Design",
       "manual": false,
       "files": [
         {
@@ -287,13 +285,13 @@ window.SKILLS_DATA = {
           "size": 6680
         }
       ],
-      "zipSize": 16165
+      "zipSize": 15753
     },
     {
       "slug": "ascii-illustrations",
       "name": "ascii-illustrations",
       "description": "Build animated or static ASCII art illustrations in monospace characters: globes, donuts, cubes, terrain, particle fields, logos, images to ASCII. Reference style: the Istos Agent spinning globe.",
-      "category": "Visuals",
+      "category": "Design",
       "manual": false,
       "files": [
         {
@@ -301,7 +299,7 @@ window.SKILLS_DATA = {
           "size": 15112
         }
       ],
-      "zipSize": 6765
+      "zipSize": 6649
     },
     {
       "slug": "security-audit",
@@ -327,7 +325,7 @@ window.SKILLS_DATA = {
           "size": 20927
         }
       ],
-      "zipSize": 21597
+      "zipSize": 21363
     },
     {
       "slug": "auth-security-checklist",
@@ -353,7 +351,7 @@ window.SKILLS_DATA = {
           "size": 7099
         }
       ],
-      "zipSize": 19296
+      "zipSize": 19026
     },
     {
       "slug": "ship-check",
@@ -375,7 +373,7 @@ window.SKILLS_DATA = {
           "size": 4614
         }
       ],
-      "zipSize": 8399
+      "zipSize": 8181
     }
   ]
 };

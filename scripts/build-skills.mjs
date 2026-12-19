@@ -81,9 +81,12 @@ for (const entry of config.skills) {
     const to = path.join(FILES, entry.slug, f.path);
     fs.mkdirSync(path.dirname(to), { recursive: true });
     fs.copyFileSync(path.join(src, f.path), to);
+    // Keep the source timestamp so the zip only changes when a file really changes.
+    const st = fs.statSync(path.join(src, f.path));
+    fs.utimesSync(to, st.atime, st.mtime);
   }
   // Zip from inside files/ so the archive unpacks to a <slug>/ folder.
-  execFileSync('zip', ['-qrX', path.join(ZIPS, entry.slug + '.zip'), entry.slug], { cwd: FILES });
+  execFileSync('zip', ['-qrXD', path.join(ZIPS, entry.slug + '.zip'), entry.slug], { cwd: FILES });
 
   const meta = frontmatter(fs.readFileSync(skillMd, 'utf8'));
   // SKILL.md first, then the rest in path order.
