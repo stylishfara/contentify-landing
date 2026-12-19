@@ -205,7 +205,8 @@
     .d-name { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; color: var(--strong); line-height: 1.3; word-break: break-word; }
     .d-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin-top: 2px; }
     .d-meta span + span::before { content: '·'; margin-right: 10px; color: #C4C4C4; }
-    .d-nav { display: flex; gap: 2px; flex-shrink: 0; }
+    .d-nav { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+    .d-dl { margin-right: 8px; }
     .icon-btn { width: 32px; height: 32px; border-radius: 8px; border: none; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; text-decoration: none; transition: color 150ms ease, background 150ms ease; }
     .icon-btn:hover { color: var(--strong); background: var(--surface-2); }
     .d-desc { font-size: 15px; color: var(--muted); line-height: 1.6; margin-top: 16px; text-wrap: pretty; }
@@ -319,8 +320,9 @@
       .toolbar-inner { gap: 10px; padding-top: 10px; padding-bottom: 10px; }
       .tab { padding: 0 12px; font-size: 13px; }
       .detail { padding: calc(var(--nav-h) + 24px) 0 80px; }
-      .d-head { margin-top: 28px; }
-      .d-nav .icon-btn:first-child { display: none; }
+      .d-head { margin-top: 28px; flex-wrap: wrap; }
+      .d-nav { flex-basis: 100%; padding-left: 54px; }
+      .d-nav .d-dl { margin-right: auto; }
       .doc { padding: 16px 14px 24px; }
       .md .fm { margin-right: 80px; }
       .cta { padding: 72px 0; }
@@ -440,8 +442,9 @@
           <p class="d-meta" id="d-meta"></p>
         </div>
         <div class="d-nav">
-          <a class="icon-btn" id="d-zip" aria-label="Download .zip" title="Download .zip">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <a class="btn btn-outline btn-sm d-dl" id="d-zip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            Download
           </a>
           <a class="icon-btn" id="d-prev" aria-label="Previous skill" title="Previous skill">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
