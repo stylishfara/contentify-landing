@@ -154,12 +154,13 @@
     #library { scroll-margin-top: var(--nav-h); }
     .lib-sub { font-size: 18px; color: var(--muted); max-width: 560px; margin-top: 20px; text-wrap: pretty; }
     .lib-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    /* Stats run flush between the page guide lines (container padding is 40px) */
     .stats {
       display: grid; grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--border); border-radius: 16px;
-      margin-top: 56px; overflow: hidden;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      margin: 56px -40px 0;
     }
-    .stat { padding: 22px 24px; border-left: 1px solid var(--border); }
+    .stat { padding: 24px 40px; border-left: 1px solid var(--border); }
     .stat:first-child { border-left: none; }
     .stat-num { font-size: 32px; font-weight: 600; letter-spacing: -0.04em; color: var(--strong); font-variant-numeric: tabular-nums; line-height: 1.1; }
     .stat-label { font-size: 14px; color: var(--muted); margin-top: 4px; }
@@ -364,8 +365,8 @@
       .page-grid { display: none; }
       .lib-hero { padding: calc(var(--nav-h) + 48px) 0 40px; }
       .lib-sub { font-size: 16px; }
-      .stats { grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
-      .stat { padding: 18px; }
+      .stats { grid-template-columns: repeat(2, 1fr); margin: 40px -20px 0; }
+      .stat { padding: 18px 20px; }
       .stat:nth-child(3) { border-left: none; }
       .stat:nth-child(n+3) { border-top: 1px solid var(--border); }
       .stat-num { font-size: 26px; }
