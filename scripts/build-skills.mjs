@@ -59,6 +59,9 @@ function frontmatter(md) {
     }
     meta[key] = val.replace(/^(['"])([\s\S]*)\1$/, '$2').trim();
   }
+  // Nested `metadata:` block — pick up author/version if present.
+  const author = m[1].match(/^\s+author:\s*(.+)$/m);
+  if (author && !meta.author) meta.author = author[1].replace(/^(['"])(.*)\1$/, '$2').trim();
   return meta;
 }
 
@@ -97,6 +100,9 @@ for (const entry of config.skills) {
     description: entry.blurb || meta.description || '',
     category: entry.category || 'Other',
     manual: meta['disable-model-invocation'] === 'true',
+    // Credit the real author; skills without one are Francis's own.
+    author: entry.author || meta.author || 'Francis Fara',
+    license: entry.license || meta.license || '',
     files,
     zipSize: fs.statSync(path.join(ZIPS, entry.slug + '.zip')).size
   });

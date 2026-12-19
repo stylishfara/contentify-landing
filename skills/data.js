@@ -6,11 +6,33 @@ window.SKILLS_DATA = {
   ],
   "skills": [
     {
+      "slug": "lume-design-system",
+      "name": "lume-design-system",
+      "description": "Apply this skill whenever building, reviewing, referencing, or auditing components and tokens from the Lume Design System (Figma file key BOf0KJx605OsvCAIcI2AQF). Covers all design tokens (colours, typography, spacing, radius, shadows), semantic token aliases (Light/Dark/Sea Blue modes), and every component in the library — Buttons, Badges, Alerts, Inputs, Tables, Tabs, Cards, Avatar, Accordion, Navigation, Dialogs, Tooltip, Separator, Status bar, and the AI/chat Patterns library. Load this skill before writing any Lume-based code, recreating any Lume component, or using Lume tokens in Figma. Also load this when the user says 'Lume', 'lume component', 'lume tokens', or references any component that exists in the Lume library. For Tailwind config, CSS variables, and paste-ready component code, read references/patterns.md.",
+      "category": "Design",
+      "manual": false,
+      "author": "Francis Fara",
+      "license": "",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 34969
+        },
+        {
+          "path": "references/patterns.md",
+          "size": 42195
+        }
+      ],
+      "zipSize": 24685
+    },
+    {
       "slug": "design-rules",
       "name": "design-rules",
       "description": "Core quality, fidelity, and audit rules for ANY design or frontend work — building, editing, reviewing, or auditing UI in Figma, code, or artifacts. Load this alongside design-tokens, design-inspiration, shadcn-new-patterns, figma-use, and frontend-design whenever the request involves 'build', 'create', 'design', 'redesign', 'audit', 'review', 'check', 'update', 'screen', 'component', 'flow', or 'page'. This skill governs HOW the work is done (no hallucinated values, exact 1:1 fidelity to the design system, mandatory visual audit, platform-correct dimensions, gap-flagging) — it does not replace the token/pattern skills, it sits on top of them.",
       "category": "Design",
       "manual": false,
+      "author": "Francis Fara",
+      "license": "",
       "files": [
         {
           "path": "SKILL.md",
@@ -25,6 +47,8 @@ window.SKILLS_DATA = {
       "description": "Apply this skill before building or modifying ANY visual output — UI components, screens, layouts, dashboards, landing pages, forms, prototypes, HTML/CSS, React components, or any frontend artifact. It defines Francis's complete design system extracted directly from Figma: Inter typography, Tailwind colour tokens (light + dark), spacing, radius, shadows, animation, z-index, and component patterns. Trigger on any request involving \"build\", \"create\", \"design\", \"make\", \"style\", \"update\", \"redesign\", \"component\", \"screen\", \"page\", or \"layout\" in a visual or frontend context. Always read this skill before writing any design code. Do not guess token values — read this file.",
       "category": "Design",
       "manual": false,
+      "author": "Francis Fara",
+      "license": "",
       "files": [
         {
           "path": "SKILL.md",
@@ -43,6 +67,8 @@ window.SKILLS_DATA = {
       "description": "Apply this skill whenever building, reviewing, or referencing components from the shadcn_new_patterns Figma design system (file key: INWY4JCP2K9oKF8Xd8f6X4). Covers all component pages: Alerts, Action Bars, Activity, Board View, Cards, Calendar, Dialogs/Modals, Dropdown Menus, Empty States, File Upload, Menus/Navbar, Notifications, Sections, Side Navbar, Sidepanels, Tables, Tooltips, Wizard, and Utility Components. Every measurement, colour, spacing value, and variant name in this file is extracted directly from the Figma source — nothing is inferred or approximated.",
       "category": "Design",
       "manual": false,
+      "author": "Francis Fara",
+      "license": "",
       "files": [
         {
           "path": "SKILL.md",
@@ -52,29 +78,13 @@ window.SKILLS_DATA = {
       "zipSize": 10866
     },
     {
-      "slug": "lume-design-system",
-      "name": "lume-design-system",
-      "description": "Apply this skill whenever building, reviewing, referencing, or auditing components and tokens from the Lume Design System (Figma file key BOf0KJx605OsvCAIcI2AQF). Covers all design tokens (colours, typography, spacing, radius, shadows), semantic token aliases (Light/Dark/Sea Blue modes), and every component in the library — Buttons, Badges, Alerts, Inputs, Tables, Tabs, Cards, Avatar, Accordion, Navigation, Dialogs, Tooltip, Separator, Status bar, and the AI/chat Patterns library. Load this skill before writing any Lume-based code, recreating any Lume component, or using Lume tokens in Figma. Also load this when the user says 'Lume', 'lume component', 'lume tokens', or references any component that exists in the Lume library. For Tailwind config, CSS variables, and paste-ready component code, read references/patterns.md.",
-      "category": "Design",
-      "manual": false,
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 34969
-        },
-        {
-          "path": "references/patterns.md",
-          "size": 42195
-        }
-      ],
-      "zipSize": 24685
-    },
-    {
       "slug": "audit-design-system",
       "name": "audit-design-system",
       "description": "Audit a Figma screen or component for design-system integration drift, including missing shared components, local overrides, and unbound tokens.",
       "category": "Design",
       "manual": false,
+      "author": "Francis Fara",
+      "license": "",
       "files": [
         {
           "path": "SKILL.md",
@@ -89,6 +99,8 @@ window.SKILLS_DATA = {
       "description": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right. Only runs when explicitly invoked; it does not trigger on its own.",
       "category": "Design",
       "manual": true,
+      "author": "Francis Fara",
+      "license": "",
       "files": [
         {
           "path": "SKILL.md",
@@ -107,6 +119,8 @@ window.SKILLS_DATA = {
       "description": "Turn the design corrections a user made during a session into rules the next agent follows. Collects every correction (explicit ones, edits the user made to files you wrote, repeated nudges, reverts), generalizes each to the right level, confirms the why, and writes it as rule plus reason into the project's DESIGN.md, a project skill, or a lint check. Only runs when explicitly invoked.",
       "category": "Design",
       "manual": true,
+      "author": "Francis Fara",
+      "license": "",
       "files": [
         {
           "path": "SKILL.md",
@@ -121,6 +135,8 @@ window.SKILLS_DATA = {
       "description": "Applies motion design principles to create emotionally-driven, technically sound animations and transitions. Provides timing, easing, choreography, and Disney animation principles adapted for UI. Use when creating animations, transitions, micro-interactions, loading states, page transitions, scroll-triggered effects, or any motion work. Works with CSS, Framer Motion, GSAP, Lottie, Spring, or any animation system.",
       "category": "Design",
       "manual": false,
+      "author": "LottieFiles",
+      "license": "MIT",
       "files": [
         {
           "path": "SKILL.md",
@@ -199,6 +215,8 @@ window.SKILLS_DATA = {
       "description": "Turn a public website into a short motion design walkthrough video (MP4 with a generated music bed and sound effects, no voice). Use when Francis asks to make a motion presentation, walkthrough video, promo reel, showcase or \"video tour\" of a website or web app from its URL. Captures screenshots with Playwright, plans a storyboard, animates it with Remotion and renders the video.",
       "category": "Design",
       "manual": false,
+      "author": "Francis Fara",
+      "license": "",
       "files": [
         {
           "path": "SKILL.md",
@@ -281,6 +299,8 @@ window.SKILLS_DATA = {
       "description": "Turn a website, part of a web page, or a code snippet into polished social media images. Captures the screenshot, places it on a styled background with optional window frame, caption and footer, and exports square, portrait, landscape or story sizes. Includes a library of saved image backgrounds (\"template\") and lets new ones be saved. Use when Francis asks to screenshot a site, section, component or code for a post, or says things like \"make this into a post\", \"snap this code for LinkedIn\", \"social image of my homepage\", \"use a template bg\".",
       "category": "Design",
       "manual": false,
+      "author": "Francis Fara",
+      "license": "",
       "files": [
         {
           "path": "SKILL.md",
@@ -311,6 +331,8 @@ window.SKILLS_DATA = {
       "description": "Build animated or static ASCII art illustrations in monospace characters: globes, donuts, cubes, terrain, particle fields, logos, images to ASCII. Reference style: the Istos Agent spinning globe.",
       "category": "Design",
       "manual": false,
+      "author": "Francis Fara",
+      "license": "",
       "files": [
         {
           "path": "SKILL.md",
@@ -325,6 +347,8 @@ window.SKILLS_DATA = {
       "description": "Full security, auth, hardening and privacy audit of a website or app: dependency CVEs, secrets, auth/session flaws, OWASP Top 10, headers, CORS/CSRF, infra exposure, plus Nigeria Data Protection Act (NDPA/GAID) checks. ALWAYS trigger proactively after scaffolding or the first successful build of a new project, even if not asked. Also trigger on requests to audit, harden or protect a site, or \"is this secure\". For privacy, trigger when adding analytics, session replay (Hotjar, Clarity, PostHog), cookie banners, Google Fonts or third-party embeds, signup age checks, waitlists or marketing email, or on questions about NDPA, NDPC, GDPR, consent, privacy policies or children's data. Produces a severity-ranked report with file:line findings and fixes, and applies safe fixes with confirmation. Distinct from the built-in `security-review`, which only reviews a diff/PR.",
       "category": "Security & shipping",
       "manual": false,
+      "author": "Francis Fara",
+      "license": "",
       "files": [
         {
           "path": "SKILL.md",
@@ -351,6 +375,8 @@ window.SKILLS_DATA = {
       "description": "Proactive production-security gate for any site or app with user accounts, login, or authentication. ALWAYS trigger this the moment auth-adjacent work starts — building or editing signup, login, logout, password reset/forgot-password, session or token handling, OAuth/SSO, magic links, passkeys/WebAuthn, MFA/2FA, API key issuance, or role-based access control — even if the user only asked for the feature itself and didn't mention \"security.\" Also trigger on direct questions like \"how do I not get hacked\", \"is my login secure\", \"what do I need before launch\", \"am I missing anything security-wise\", or \"what do I have to set up myself.\" Checks code against OWASP ASVS 5.0, OWASP Top 10:2025, and NIST SP 800-63B-4, and — critically — separates findings into what can be fixed in code right now vs. what only the user can do outside the codebase (hosting/DNS/WAF settings, secret rotation, MFA on provider accounts, alerting, legal docs). This is a live, ongoing gate for auth work specifically — distinct from `security-audit`, which is a broader one-time hardening pass over a whole project.",
       "category": "Security & shipping",
       "manual": false,
+      "author": "Francis Fara",
+      "license": "",
       "files": [
         {
           "path": "SKILL.md",
@@ -377,6 +403,8 @@ window.SKILLS_DATA = {
       "description": "One-pass pre-deploy gate for any website or app: runs after a successful build and before deploying, and produces a single go / no-go report. It (1) checks the project's three source-of- truth docs — APP_FLOW.md, BACKEND_SCHEMA.md, IMPLEMENTATION_PLAN.md — creating any that are missing from the code, (2) verifies the build against them (every flow works, schema matches the database, every planned item is done), (3) runs the release-quality checklist (build/types/lint/ tests, env vars, console errors, broken links, Lighthouse performance/accessibility/SEO, meta/OG tags, favicon, mobile layout), and (4) runs the full `security-audit` and, if the app has login, `auth-security-checklist` in the same pass. ALWAYS use this when the user says deploy, ship, launch, go live, push to production, publish the site, \"ready to deploy?\", \"is this ready?\", \"pre-deploy check\", \"pre-launch checklist\", or \"ship check\" — and suggest it after any successful production build (`npm run build`, `next build`, `vite build`) on a project that is heading to deploy. Prefer this over running security-audit alone when deploy is the goal.",
       "category": "Security & shipping",
       "manual": false,
+      "author": "Francis Fara",
+      "license": "",
       "files": [
         {
           "path": "SKILL.md",

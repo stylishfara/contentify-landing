@@ -2,8 +2,10 @@
   'use strict';
 
   var D = window.SKILLS_DATA || { categories: [], skills: [] };
+  var SITE = 'https://contentify.dev';
   var state = { cat: 'all', q: '' };
   var cache = {};
+  var listScroll = 0;
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
@@ -17,6 +19,8 @@
   function fileUrl(slug, p) {
     return './skills/files/' + encodeURIComponent(slug) + '/' + p.split('/').map(encodeURIComponent).join('/');
   }
+  function zipUrl(slug) { return './skills/zip/' + encodeURIComponent(slug) + '.zip'; }
+  function bySlug(slug) { return D.skills.filter(function (s) { return s.slug === slug; })[0]; }
 
   // ── Nav ───────────────────────────────────────────────
   var hamburger = $('nav-hamburger');
@@ -36,7 +40,7 @@
     });
   });
 
-  // ── Toast (top layer, so it shows above the dialog) ───
+  // ── Toast ─────────────────────────────────────────────
   var toast = $('toast');
   var toastTimer;
   var canPopover = typeof toast.showPopover === 'function';
@@ -65,13 +69,111 @@
     var ta = document.createElement('textarea');
     ta.value = text; ta.setAttribute('readonly', '');
     ta.style.position = 'fixed'; ta.style.opacity = '0';
-    (sheet.open ? sheet : document.body).appendChild(ta);
+    document.body.appendChild(ta);
     ta.select();
     try { document.execCommand('copy'); } catch (e) {}
     ta.remove();
   }
 
-  // ── Tabs ──────────────────────────────────────────────
+  // ── Markdown (small, escape-first renderer) ───────────
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function inline(src) {
+    var codes = [];
+    var s = src.replace(/`([^`]+)`/g, function (_, c) { codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; });
+    s = esc(s);
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener nofollow">$1</a>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s).,:;!?]|$)/g, '$1<em>$2</em>');
+    return s.replace(/\u0000(\d+)\u0000/g, function (_, i) { return '<code>' + esc(codes[+i]) + '</code>'; });
+  }
+  function cells(line) {
+    return line.trim().replace(/^\||\|$/g, '').split('|').map(function (c) { return c.trim(); });
+  }
+  function renderMarkdown(text) {
+    var out = [];
+    var lines = text.replace(/\r\n?/g, '\n').split('\n');
+    var i = 0;
+    var fm = text.match(/^---\n[\s\S]*?\n---(?:\n|$)/);
+    if (fm) {
+      out.push('<pre class="fm">' + esc(fm[0].replace(/\n$/, '')) + '</pre>');
+      i = fm[0].replace(/\n$/, '').split('\n').length;
+    }
+    var para = [];
+    function flush() { if (para.length) { out.push('<p>' + inline(para.join(' ')) + '</p>'); para = []; } }
+    while (i < lines.length) {
+      var line = lines[i];
+      var m;
+      if (/^\s*(```|~~~)/.test(line)) {
+        flush();
+        var fence = line.trim().slice(0, 3), buf = [];
+        i++;
+        while (i < lines.length && lines[i].trim().indexOf(fence) !== 0) buf.push(lines[i++]);
+        i++;
+        out.push('<pre><code>' + esc(buf.join('\n')) + '</code></pre>');
+        continue;
+      }
+      if (!line.trim()) { flush(); i++; continue; }
+      if ((m = line.match(/^(#{1,6})\s+(.*)$/))) {
+        flush();
+        out.push('<h' + m[1].length + '>' + inline(m[2].replace(/\s+#+\s*$/, '')) + '</h' + m[1].length + '>');
+        i++; continue;
+      }
+      if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { flush(); out.push('<hr>'); i++; continue; }
+      if (/^\s*\|/.test(line) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
+        flush();
+        var head = cells(line);
+        var rows = [];
+        i += 2;
+        while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(cells(lines[i++]));
+        out.push('<div class="tbl"><table><thead><tr>' + head.map(function (c) { return '<th>' + inline(c) + '</th>'; }).join('') +
+          '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + inline(c) + '</td>'; }).join('') + '</tr>'; }).join('') +
+          '</tbody></table></div>');
+        continue;
+      }
+      if (/^\s*>/.test(line)) {
+        flush();
+        var q = [];
+        while (i < lines.length && /^\s*>/.test(lines[i])) q.push(lines[i++].replace(/^\s*>\s?/, ''));
+        out.push('<blockquote>' + inline(q.join(' ')) + '</blockquote>');
+        continue;
+      }
+      if (/^\s*([-*+]|\d+[.)])\s+/.test(line)) {
+        flush();
+        // Build nested lists from indentation.
+        var stack = [];
+        while (i < lines.length) {
+          var l = lines[i];
+          var lm = l.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
+          if (!lm) {
+            if (l.trim() && /^\s{2,}/.test(l) && stack.length) { // continuation line
+              out[out.length - 1] = out[out.length - 1].replace(/<\/li>$/, ' ' + inline(l.trim()) + '</li>');
+              i++; continue;
+            }
+            break;
+          }
+          var indent = lm[1].replace(/\t/g, '  ').length;
+          var type = /\d/.test(lm[2]) ? 'ol' : 'ul';
+          while (stack.length && indent < stack[stack.length - 1].indent) out.push('</' + stack.pop().type + '>');
+          if (!stack.length || indent > stack[stack.length - 1].indent) {
+            stack.push({ indent: indent, type: type });
+            out.push('<' + type + '>');
+          }
+          out.push('<li>' + inline(lm[3]) + '</li>');
+          i++;
+        }
+        while (stack.length) out.push('</' + stack.pop().type + '>');
+        continue;
+      }
+      para.push(line.trim());
+      i++;
+    }
+    flush();
+    return out.join('\n');
+  }
+
+  // ── List view ─────────────────────────────────────────
   function count(cat) {
     return cat === 'all' ? D.skills.length : D.skills.filter(function (s) { return s.category === cat; }).length;
   }
@@ -80,7 +182,6 @@
     if (cat !== 'all' && !count(cat)) return;
     var b = el('button', 'tab');
     b.type = 'button';
-    b.dataset.cat = cat;
     b.setAttribute('aria-pressed', String(cat === state.cat));
     b.appendChild(document.createTextNode(cat === 'all' ? 'All' : cat));
     b.appendChild(el('span', 'tab-count', String(count(cat))));
@@ -91,16 +192,14 @@
     });
     tabs.appendChild(b);
   });
-
   $('search').addEventListener('input', function (e) {
     state.q = e.target.value.trim().toLowerCase();
     render();
   });
 
-  // ── Cards ─────────────────────────────────────────────
   function card(s) {
-    var c = el('button', 'card');
-    c.type = 'button';
+    var c = el('a', 'card');
+    c.href = '#' + s.slug;
     c.appendChild(el('span', 'card-name', s.name));
     c.appendChild(el('span', 'card-desc', s.description));
     var foot = el('div', 'card-foot');
@@ -110,16 +209,13 @@
     foot.appendChild(meta);
     foot.appendChild(el('span', 'card-open', 'View →'));
     c.appendChild(foot);
-    c.addEventListener('click', function () { openSheet(s); });
     return c;
   }
-
   function matches(s) {
     if (state.cat !== 'all' && s.category !== state.cat) return false;
     if (!state.q) return true;
     return (s.name + ' ' + s.description + ' ' + s.category).toLowerCase().indexOf(state.q) !== -1;
   }
-
   function render() {
     var root = $('groups');
     root.textContent = '';
@@ -143,72 +239,143 @@
     $('empty').hidden = shown > 0;
   }
 
-  // ── Viewer ────────────────────────────────────────────
-  var sheet = $('sheet');
-  var select = $('file');
-  var code = $('code');
+  // ── Detail view ───────────────────────────────────────
   var current = null;
+  var currentFile = null;
   var token = 0;
+  var doc = $('d-doc');
 
-  function load(path) {
+  function installCmd(s) {
+    return 'mkdir -p ~/.claude/skills && curl -fsSL ' + SITE + '/skills/zip/' + s.slug + '.zip -o /tmp/' + s.slug +
+      '.zip && unzip -oq /tmp/' + s.slug + '.zip -d ~/.claude/skills';
+  }
+
+  function show(path) {
     var key = current.slug + '/' + path;
     var my = ++token;
-    $('sheet-body').scrollTop = 0;
-    if (cache[key] != null) { code.classList.remove('loading'); code.textContent = cache[key]; return; }
-    code.classList.add('loading');
-    code.textContent = 'Loading…';
+    currentFile = path;
+    $('d-files').querySelectorAll('.file-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.path === path)); });
+    function paint(t) {
+      doc.classList.remove('loading');
+      var isMd = /\.md$/i.test(path);
+      doc.classList.toggle('raw', !isMd);
+      if (isMd) doc.innerHTML = renderMarkdown(t);
+      else { doc.textContent = ''; var pre = el('pre'); pre.appendChild(el('code', null, t)); doc.appendChild(pre); }
+    }
+    if (cache[key] != null) { paint(cache[key]); return; }
+    doc.classList.add('loading');
+    doc.classList.remove('raw');
+    doc.textContent = 'Loading…';
     fetch(fileUrl(current.slug, path))
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function (t) {
-        cache[key] = t;
-        if (my !== token) return;
-        code.classList.remove('loading');
-        code.textContent = t;
-      })
-      .catch(function () {
-        if (my !== token) return;
-        code.textContent = 'Could not load this file. Try the .zip download instead.';
-      });
+      .then(function (t) { cache[key] = t; if (my === token) paint(t); })
+      .catch(function () { if (my === token) doc.textContent = 'Could not load this file. Try the .zip download instead.'; });
   }
 
-  function openSheet(s) {
+  function openDetail(s) {
     current = s;
-    $('sheet-title').textContent = s.name;
-    $('sheet-desc').textContent = s.description;
-    select.textContent = '';
-    s.files.forEach(function (f) {
-      var o = el('option', null, f.path + '  ·  ' + kb(f.size));
-      o.value = f.path;
-      select.appendChild(o);
+    document.title = s.name + ' — Claude Skills';
+    $('crumb-name').textContent = s.name;
+    $('d-icon').textContent = s.name.charAt(0);
+    $('d-name').textContent = s.name;
+    var meta = $('d-meta');
+    meta.textContent = '';
+    meta.appendChild(el('span', null, s.author || 'Francis Fara'));
+    if (s.license) meta.appendChild(el('span', null, s.license + ' licence'));
+    meta.appendChild(el('span', null, s.category));
+    meta.appendChild(el('span', null, plural(s.files.length, 'file')));
+    if (s.manual) meta.appendChild(el('span', null, 'Run by name'));
+    $('d-desc').textContent = s.description;
+    $('d-cmd').textContent = installCmd(s);
+    ['d-zip', 'd-zip-link'].forEach(function (id) {
+      var a = $(id);
+      a.href = zipUrl(s.slug);
+      a.setAttribute('download', s.slug + '.zip');
     });
-    select.disabled = s.files.length === 1;
-    var dl = $('download');
-    dl.href = './skills/zip/' + encodeURIComponent(s.slug) + '.zip';
-    dl.setAttribute('download', s.slug + '.zip');
-    dl.textContent = 'Download .zip · ' + kb(s.zipSize);
-    load(s.files[0].path);
-    sheet.showModal();
-    if (history.replaceState) history.replaceState(null, '', '#' + s.slug);
+
+    var idx = D.skills.indexOf(s);
+    $('d-prev').href = '#' + D.skills[(idx - 1 + D.skills.length) % D.skills.length].slug;
+    $('d-next').href = '#' + D.skills[(idx + 1) % D.skills.length].slug;
+
+    var files = $('d-files');
+    files.textContent = '';
+    files.hidden = s.files.length < 2;
+    s.files.forEach(function (f) {
+      var b = el('button', 'file-chip', f.path);
+      b.type = 'button';
+      b.title = kb(f.size);
+      b.dataset.path = f.path;
+      b.addEventListener('click', function () { show(f.path); });
+      files.appendChild(b);
+    });
+    show(s.files[0].path);
+
+    // Related: same category first, then the rest, max 4.
+    var rel = D.skills.filter(function (x) { return x !== s && x.category === s.category; })
+      .concat(D.skills.filter(function (x) { return x !== s && x.category !== s.category; }))
+      .slice(0, 4);
+    var ul = $('d-rel-list');
+    ul.textContent = '';
+    rel.forEach(function (x) {
+      var li = el('li', 'rel-item');
+      var a = el('a');
+      a.href = '#' + x.slug;
+      a.appendChild(el('span', 'd-icon', x.name.charAt(0)));
+      var body = el('span', 'rel-body');
+      body.appendChild(el('span', 'rel-name', x.name));
+      body.appendChild(el('span', 'rel-desc', x.description));
+      a.appendChild(body);
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
   }
 
-  select.addEventListener('change', function () { load(select.value); });
-  $('copy').addEventListener('click', function () {
-    var path = select.value;
-    var t = cache[current.slug + '/' + path];
+  $('d-copy').addEventListener('click', function () {
+    var t = cache[current.slug + '/' + currentFile];
     if (t == null) { showToast('Still loading…'); return; }
-    copyText(t, 'Copied ' + path);
+    copyText(t, 'Copied ' + currentFile);
   });
-  $('download').addEventListener('click', function () { showToast('Downloading ' + current.slug + '.zip'); });
-  $('sheet-close').addEventListener('click', function () { sheet.close(); });
-  sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
-  sheet.addEventListener('close', function () {
-    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  $('d-cmd-copy').addEventListener('click', function () { copyText($('d-cmd').textContent, 'Copied install command'); });
+  $('d-zip').addEventListener('click', function () { showToast('Downloading ' + current.slug + '.zip'); });
+  $('d-zip-link').addEventListener('click', function () { showToast('Downloading ' + current.slug + '.zip'); });
+  $('crumb-skills').addEventListener('click', function (e) {
+    e.preventDefault();
+    location.hash = '';
   });
+  document.addEventListener('keydown', function (e) {
+    if ($('detail-view').hidden || e.target.closest('input, textarea, select')) return;
+    if (e.key === 'ArrowLeft') location.hash = $('d-prev').getAttribute('href');
+    else if (e.key === 'ArrowRight') location.hash = $('d-next').getAttribute('href');
+    else if (e.key === 'Escape') location.hash = '';
+  });
+
+  // ── Routing: skills.html#<slug> shows a skill ─────────
+  var BASE_TITLE = document.title;
+  function route() {
+    var s = bySlug(decodeURIComponent(location.hash.slice(1)));
+    var detailOpen = !$('detail-view').hidden;
+    if (s) {
+      if (!detailOpen) listScroll = window.scrollY;
+      openDetail(s);
+      $('list-view').hidden = true;
+      $('detail-view').hidden = false;
+      window.scrollTo(0, 0);
+    } else {
+      document.title = BASE_TITLE;
+      $('detail-view').hidden = true;
+      $('list-view').hidden = false;
+      if (detailOpen) window.scrollTo(0, listScroll);
+      if (/#$/.test(location.href)) history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+  window.addEventListener('hashchange', route);
+
+  // Hairline under the pinned breadcrumb once the page scrolls.
+  var crumbs = document.querySelector('.crumbs');
+  window.addEventListener('scroll', function () {
+    if (!$('detail-view').hidden) crumbs.classList.toggle('stuck', window.scrollY > 40);
+  }, { passive: true });
 
   render();
-
-  // Deep link: skills.html#design-rules opens that skill.
-  var hash = decodeURIComponent(location.hash.slice(1));
-  var linked = D.skills.filter(function (s) { return s.slug === hash; })[0];
-  if (linked) openSheet(linked);
+  route();
 })();
