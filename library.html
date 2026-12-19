@@ -331,6 +331,8 @@
 
     /* TOAST */
     .toast {
+      /* popover="manual": reset UA popover styles so it sits in the top layer above the <dialog> */
+      inset: auto; margin: 0; border: 0; width: auto; height: auto;
       position: fixed; bottom: 28px; left: 50%; transform: translate(-50%, 12px);
       background: #1a1a1a; color: #fff; font: 500 13px 'Geist', sans-serif;
       padding: 10px 16px; border-radius: 100px; box-shadow: 0 4px 20px rgba(0,0,0,0.18);
@@ -605,7 +607,7 @@
   <div class="sheet-body" id="sheet-body"></div>
 </dialog>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
 
 <script src="./library/data.js"></script>
 <script src="./library/library.js"></script>

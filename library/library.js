@@ -46,11 +46,22 @@
   // ── Toast + copy ──────────────────────────────────────
   var toast = $('toast');
   var toastTimer;
+  var canPopover = typeof toast.showPopover === 'function';
   function showToast(msg) {
     toast.textContent = msg;
-    toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1600);
+    if (canPopover) {
+      // Re-open so the toast is the newest top-layer element, above an open modal <dialog>.
+      if (toast.matches(':popover-open')) toast.hidePopover();
+      toast.classList.remove('show');
+      toast.showPopover();
+      void toast.offsetWidth; // let the hidden state paint so the fade-in runs
+    }
+    toast.classList.add('show');
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('show');
+      if (canPopover) toastTimer = setTimeout(function () { toast.hidePopover(); }, 200);
+    }, 1600);
   }
   function copy(text, label) {
     var done = function () { showToast(label || ('Copied: ' + (text.length > 48 ? text.slice(0, 48) + '…' : text))); };
