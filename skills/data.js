@@ -52,6 +52,24 @@ window.SKILLS_DATA = {
       "zipSize": 10866
     },
     {
+      "slug": "lume-design-system",
+      "name": "lume-design-system",
+      "description": "Apply this skill whenever building, reviewing, referencing, or auditing components and tokens from the Lume Design System (Figma file key BOf0KJx605OsvCAIcI2AQF). Covers all design tokens (colours, typography, spacing, radius, shadows), semantic token aliases (Light/Dark/Sea Blue modes), and every component in the library — Buttons, Badges, Alerts, Inputs, Tables, Tabs, Cards, Avatar, Accordion, Navigation, Dialogs, Tooltip, Separator, Status bar, and the AI/chat Patterns library. Load this skill before writing any Lume-based code, recreating any Lume component, or using Lume tokens in Figma. Also load this when the user says 'Lume', 'lume component', 'lume tokens', or references any component that exists in the Lume library. For Tailwind config, CSS variables, and paste-ready component code, read references/patterns.md.",
+      "category": "Design",
+      "manual": false,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 34969
+        },
+        {
+          "path": "references/patterns.md",
+          "size": 42195
+        }
+      ],
+      "zipSize": 24685
+    },
+    {
       "slug": "audit-design-system",
       "name": "audit-design-system",
       "description": "Audit a Figma screen or component for design-system integration drift, including missing shared components, local overrides, and unbound tokens.",

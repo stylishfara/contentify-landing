@@ -18,6 +18,11 @@
       "category": "Design"
     },
     {
+      "slug": "lume-design-system",
+      "category": "Design",
+      "path": "~/.claude/plugins/synced/c0e1b8ea-c7d6-48f0-a0cc-73fab1bd1d01_053ed8e6-bff4-476b-82cf-8953afda9ed4/lume-design-system/skills/lume-design-system"
+    },
+    {
       "slug": "audit-design-system",
       "category": "Design"
     },
