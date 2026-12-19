@@ -3,6 +3,7 @@ window.SKILLS_DATA = {
   "categories": [
     "Design",
     "Motion",
+    "Visuals",
     "Security & shipping"
   ],
   "skills": [
@@ -257,6 +258,50 @@ window.SKILLS_DATA = {
         }
       ],
       "zipSize": 26460
+    },
+    {
+      "slug": "snap",
+      "name": "snap",
+      "description": "Turn a website, part of a web page, or a code snippet into polished social media images. Captures the screenshot, places it on a styled background with optional window frame, caption and footer, and exports square, portrait, landscape or story sizes. Includes a library of saved image backgrounds (\"template\") and lets new ones be saved. Use when Francis asks to screenshot a site, section, component or code for a post, or says things like \"make this into a post\", \"snap this code for LinkedIn\", \"social image of my homepage\", \"use a template bg\".",
+      "category": "Visuals",
+      "manual": false,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 10819
+        },
+        {
+          "path": "assets/backgrounds/backgrounds.json",
+          "size": 2893
+        },
+        {
+          "path": "scripts/capture_web.py",
+          "size": 4239
+        },
+        {
+          "path": "scripts/frame.py",
+          "size": 15209
+        },
+        {
+          "path": "scripts/render_code.py",
+          "size": 6680
+        }
+      ],
+      "zipSize": 16165
+    },
+    {
+      "slug": "ascii-illustrations",
+      "name": "ascii-illustrations",
+      "description": "Build animated or static ASCII art illustrations in monospace characters: globes, donuts, cubes, terrain, particle fields, logos, images to ASCII. Reference style: the Istos Agent spinning globe.",
+      "category": "Visuals",
+      "manual": false,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 15112
+        }
+      ],
+      "zipSize": 6765
     },
     {
       "slug": "security-audit",

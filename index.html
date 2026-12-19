@@ -133,7 +133,7 @@
       font-size: 14px; font-weight: 500; color: var(--muted);
       text-decoration: none; transition: color 150ms ease;
     }
-    .nav-links a:hover { color: var(--fg); }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--strong, #0A0A0A); }
     .nav-actions { display: flex; align-items: center; gap: 12px; }
     .nav-library {
       font-size: 14px; font-weight: 500; color: var(--fg); text-decoration: none;
@@ -989,6 +989,8 @@
       .reveal { opacity: 1; transform: none; }
       * { transition-duration: 0.01ms !important; }
     }
+    /* Header page links sit on the right, beside the CTA */
+    .nav-links { margin-left: auto; margin-right: 28px; }
   </style>
 </head>
 
@@ -1004,13 +1006,11 @@
       <span class="nav-logo-text">Contentify</span>
     </a>
     <ul class="nav-links">
-      <li><a href="#features">Features</a></li>
-      <li><a href="#categories">Content Library</a></li>
-      <li><a href="#person-gen">Person Generator</a></li>
-      <li><a href="#how">How it works</a></li>
+      <li><a href="./index.html" aria-current="page">Home</a></li>
+      <li><a href="./library.html">Content Library</a></li>
+      <li><a href="./skills.html">Claude Skills</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="./library.html" class="nav-library">Browse library</a>
       <a href="https://www.figma.com/community/plugin/1631081710858656620/contentify" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
         <svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 7C5 5.9 5.9 5 7 5C8.1 5 9 5.9 9 7C9 8.1 8.1 9 7 9C5.9 9 5 8.1 5 7Z" fill="#1ABCFE"/><path d="M1 11C1 9.9 1.9 9 3 9H5V11C5 12.1 4.1 13 3 13C1.9 13 1 12.1 1 11Z" fill="#0ACF83"/><path d="M5 1V5H7C8.1 5 9 4.1 9 3C9 1.9 8.1 1 7 1H5Z" fill="#FF7262"/><path d="M1 3C1 4.1 1.9 5 3 5H5V1H3C1.9 1 1 1.9 1 3Z" fill="#F24E1E"/><path d="M1 7C1 8.1 1.9 9 3 9H5V5H3C1.9 5 1 5.9 1 7Z" fill="#A259FF"/></svg>
         Get the Figma Plugin
@@ -1025,11 +1025,9 @@
 <!-- Mobile nav drawer -->
 <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
   <ul>
-    <li><a href="#features">Features</a></li>
-    <li><a href="#categories">Content Library</a></li>
-    <li><a href="#person-gen">Person Generator</a></li>
-    <li><a href="#how">How it works</a></li>
-    <li class="nav-drawer-sep"><a href="./library.html">Browse full library →</a></li>
+    <li><a href="./index.html">Home</a></li>
+    <li><a href="./library.html">Content Library</a></li>
+    <li><a href="./skills.html">Claude Skills</a></li>
   </ul>
 </div>
 

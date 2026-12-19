@@ -1,17 +1,68 @@
 {
-  "_help": "Skills shown on skills.html. Edit this list, then run: node scripts/build-skills.mjs. 'slug' is the folder name in ~/.claude/skills. 'title' and 'blurb' are optional overrides; without them the page uses the name and description from the skill's SKILL.md. Order here is the order on the page.",
-  "categories": ["Design", "Motion", "Security & shipping"],
+  "_help": "Skills shown on skills.html. Edit this list, then run: node scripts/build-skills.mjs. 'slug' is the folder name in ~/.claude/skills. 'title' and 'blurb' are optional overrides; without them the page uses the name and description from the skill's SKILL.md. Order here is the order on the page. Optional 'path' reads a skill from another folder (e.g. a plugin skill), and 'exclude' lists globs of files to leave out.",
+  "categories": [
+    "Design",
+    "Motion",
+    "Visuals",
+    "Security & shipping"
+  ],
   "skills": [
-    { "slug": "design-rules", "category": "Design" },
-    { "slug": "design-tokens", "category": "Design" },
-    { "slug": "shadcn-new-patterns", "category": "Design" },
-    { "slug": "audit-design-system", "category": "Design" },
-    { "slug": "prototype", "category": "Design" },
-    { "slug": "learn-taste", "category": "Design" },
-    { "slug": "motion-design", "category": "Motion" },
-    { "slug": "website-walkthrough", "category": "Motion" },
-    { "slug": "security-audit", "category": "Security & shipping" },
-    { "slug": "auth-security-checklist", "category": "Security & shipping" },
-    { "slug": "ship-check", "category": "Security & shipping" }
+    {
+      "slug": "design-rules",
+      "category": "Design"
+    },
+    {
+      "slug": "design-tokens",
+      "category": "Design"
+    },
+    {
+      "slug": "shadcn-new-patterns",
+      "category": "Design"
+    },
+    {
+      "slug": "audit-design-system",
+      "category": "Design"
+    },
+    {
+      "slug": "prototype",
+      "category": "Design"
+    },
+    {
+      "slug": "learn-taste",
+      "category": "Design"
+    },
+    {
+      "slug": "motion-design",
+      "category": "Motion"
+    },
+    {
+      "slug": "website-walkthrough",
+      "category": "Motion"
+    },
+    {
+      "slug": "snap",
+      "category": "Visuals",
+      "path": "~/.claude/plugins/synced/c0e1b8ea-c7d6-48f0-a0cc-73fab1bd1d01_053ed8e6-bff4-476b-82cf-8953afda9ed4/snap/skills/snap",
+      "exclude": [
+        "assets/backgrounds/*.jpg"
+      ]
+    },
+    {
+      "slug": "ascii-illustrations",
+      "category": "Visuals",
+      "path": "~/.claude/plugins/synced/c0e1b8ea-c7d6-48f0-a0cc-73fab1bd1d01_053ed8e6-bff4-476b-82cf-8953afda9ed4/ascii-illustrations/skills/ascii-illustrations"
+    },
+    {
+      "slug": "security-audit",
+      "category": "Security & shipping"
+    },
+    {
+      "slug": "auth-security-checklist",
+      "category": "Security & shipping"
+    },
+    {
+      "slug": "ship-check",
+      "category": "Security & shipping"
+    }
   ]
 }

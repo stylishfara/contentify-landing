@@ -22,14 +22,22 @@ const SKIP = new Set(['.DS_Store', 'node_modules', '.git', 'Thumbs.db']);
 
 const config = JSON.parse(fs.readFileSync(path.join(OUT, 'skills.config.json'), 'utf8'));
 
-function walk(dir, base = dir) {
+// Very small glob: `*` matches within a path segment, `**` across segments.
+function globRe(g) {
+  const re = g.split('**').map(part => part.split('*').map(x => x.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*')).join('.*');
+  return new RegExp('^' + re + '$');
+}
+
+function walk(dir, base = dir, exclude = []) {
   const out = [];
   for (const name of fs.readdirSync(dir).sort()) {
     if (SKIP.has(name)) continue;
     const full = path.join(dir, name);
+    const rel = path.relative(base, full).split(path.sep).join('/');
+    if (exclude.some(re => re.test(rel))) continue;
     const st = fs.statSync(full);
-    if (st.isDirectory()) out.push(...walk(full, base));
-    else out.push({ path: path.relative(base, full).split(path.sep).join('/'), size: st.size });
+    if (st.isDirectory()) out.push(...walk(full, base, exclude));
+    else out.push({ path: rel, size: st.size });
   }
   return out;
 }
@@ -61,13 +69,14 @@ fs.mkdirSync(ZIPS, { recursive: true });
 
 const data = [];
 for (const entry of config.skills) {
-  const src = path.join(SRC, entry.slug);
+  // `path` points at a skill outside ~/.claude/skills (e.g. a plugin skill); `~` is expanded.
+  const src = entry.path ? path.resolve(entry.path.replace(/^~(?=\/)/, os.homedir())) : path.join(SRC, entry.slug);
   const skillMd = path.join(src, 'SKILL.md');
   if (!fs.existsSync(skillMd)) {
     console.warn(`skip ${entry.slug}: no SKILL.md in ${src}`);
     continue;
   }
-  const files = walk(src);
+  const files = walk(src, src, (entry.exclude || []).map(globRe));
   for (const f of files) {
     const to = path.join(FILES, entry.slug, f.path);
     fs.mkdirSync(path.dirname(to), { recursive: true });
