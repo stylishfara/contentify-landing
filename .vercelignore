@@ -26,3 +26,6 @@ ui.html
 *.xlsx
 *.csv
 .DS_Store
+
+# Build script for the skills page (run locally: node scripts/build-skills.mjs).
+scripts/

@@ -1,0 +1,22 @@
+{
+  "name": "website-walkthrough",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Walkthrough out/walkthrough.mp4",
+    "draft": "remotion render Walkthrough out/draft.mp4 --scale=0.5"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.532",
+    "playwright": "^1.63.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.532"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

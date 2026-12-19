@@ -1,0 +1,89 @@
+{
+  "theme": {
+    "accent": "#16a34a"
+  },
+  "scenes": [
+    {
+      "type": "intro",
+      "duration": 3,
+      "title": "Freshly",
+      "subtitle": "Groceries at your door in under an hour"
+    },
+    {
+      "type": "desktopScroll",
+      "duration": 6.5,
+      "caption": "Shop from local markets",
+      "url": "freshly.app",
+      "image": "captures/home-desktop.png",
+      "imageWidth": 1440,
+      "imageHeight": 3371,
+      "scrollFrom": 0,
+      "scrollTo": 1000
+    },
+    {
+      "type": "focus",
+      "duration": 4.5,
+      "caption": "Track every order live",
+      "image": "captures/home-desktop.png",
+      "imageWidth": 1440,
+      "imageHeight": 3371,
+      "region": {
+        "x": 40,
+        "y": 1990,
+        "width": 1360,
+        "height": 760
+      }
+    },
+    {
+      "type": "desktopScroll",
+      "duration": 5.5,
+      "caption": "Everything you need",
+      "url": "freshly.app/features",
+      "image": "captures/features-desktop.png",
+      "imageWidth": 1440,
+      "imageHeight": 3304,
+      "scrollFrom": 0,
+      "scrollTo": 1300
+    },
+    {
+      "type": "split",
+      "duration": 5,
+      "caption": "Works on every screen",
+      "url": "freshly.app",
+      "desktop": {
+        "image": "captures/home-desktop.png",
+        "imageWidth": 1440,
+        "imageHeight": 3371,
+        "scrollFrom": 0,
+        "scrollTo": 900
+      },
+      "mobile": {
+        "image": "captures/home-mobile.png",
+        "imageWidth": 390,
+        "imageHeight": 5047,
+        "scrollFrom": 0,
+        "scrollTo": 1500
+      }
+    },
+    {
+      "type": "mobileScroll",
+      "duration": 4.5,
+      "caption": "Just as easy on your phone",
+      "image": "captures/home-mobile.png",
+      "imageWidth": 390,
+      "imageHeight": 5047,
+      "scrollFrom": 1400,
+      "scrollTo": 3200
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "title": "Start shopping today",
+      "url": "freshly.app"
+    }
+  ],
+  "audio": {
+    "music": "generated",
+    "mood": "bright"
+  }
+}

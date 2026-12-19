@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Skills — Design, Motion &amp; Security Skills by Francis Fara</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-72PYBD2K0N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-72PYBD2K0N');
+  </script>
+  <link rel="icon" type="image/jpeg" href="./THUMBNAIL.jpg">
+  <link rel="apple-touch-icon" href="./THUMBNAIL.jpg">
+  <link rel="canonical" href="https://contentify.dev/skills.html">
+  <meta name="description" content="Free Claude skills for design, motion and security work. Read them, copy them, or download them into ~/.claude/skills.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://contentify.dev/skills.html">
+  <meta property="og:title" content="Claude Skills by Francis Fara">
+  <meta property="og:description" content="Free Claude skills for design, motion and security work. Copy or download them.">
+  <meta property="og:image" content="https://contentify.dev/THUMBNAIL.jpg">
+  <meta property="og:site_name" content="Contentify">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@francis_fara">
+  <meta name="twitter:title" content="Claude Skills by Francis Fara">
+  <meta name="twitter:description" content="Free Claude skills for design, motion and security work. Copy or download them.">
+  <meta name="twitter:image" content="https://contentify.dev/THUMBNAIL.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #FFFFFF;
+      --fg: #404040;
+      --strong: #0A0A0A;
+      --accent: #0A0A0A;
+      --accent-hover: #2a2a2a;
+      --surface: #FFFFFF;
+      --surface-2: #F5F5F5;
+      --border: #E5E5E5;
+      --border-strong: #D4D4D4;
+      --muted: #737373;
+      --dark: #0A0A0A;
+      --dark-fg: #FAFAFA;
+      --dark-muted: #888888;
+      --dark-border: rgba(255,255,255,0.08);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --max-w: 1200px;
+      --nav-h: 64px;
+      --toolbar-h: 64px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Geist', -apple-system, 'Helvetica Neue', sans-serif;
+      background: var(--bg); color: var(--fg);
+      font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 40px; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 600;
+      height: 36px; border-radius: 100px; padding: 0 18px; cursor: pointer;
+      border: none; text-decoration: none; white-space: nowrap;
+      transition: transform 160ms var(--ease-out), background 150ms ease, border-color 150ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { background: transparent; color: var(--fg); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: #C8C8C8; }
+    .btn-lg { height: 40px; padding: 0 22px; }
+
+    /* NAV (matches index.html) */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      height: var(--nav-h);
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 40px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--fg); }
+    .nav-logo-img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; flex-shrink: 0; }
+    .nav-logo-text { font-size: 15px; font-weight: 500; letter-spacing: -0.3px; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 150ms ease; }
+    .nav-links a:hover { color: var(--strong); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-library {
+      font-size: 14px; font-weight: 500; color: var(--fg); text-decoration: none;
+      padding-right: 16px; margin-right: 4px; border-right: 1px solid var(--border);
+      transition: color 150ms ease;
+    }
+    .nav-library:hover { color: var(--muted); }
+    .nav-library[aria-current="page"] { color: var(--strong); font-weight: 600; }
+    .nav-drawer .nav-drawer-sep { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 36px; height: 36px; background: none; border: none; cursor: pointer;
+      padding: 6px; border-radius: 8px; flex-shrink: 0;
+    }
+    .nav-hamburger span { display: block; width: 18px; height: 1.5px; background: var(--fg); border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .nav-drawer {
+      display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      z-index: 99; padding: 8px 0 16px;
+    }
+    .nav-drawer.open { display: block; }
+    .nav-drawer ul { list-style: none; }
+    .nav-drawer ul li a { display: block; padding: 14px 20px; font-size: 16px; font-weight: 500; color: var(--fg); text-decoration: none; }
+
+    .page-grid {
+      position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: var(--max-w); height: 100%;
+      pointer-events: none; z-index: 9;
+      border-left: 1px solid rgba(160,160,160,0.25);
+      border-right: 1px solid rgba(160,160,160,0.25);
+    }
+
+    /* HERO */
+    .sk-hero { padding: calc(var(--nav-h) + 88px) 0 48px; }
+    .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+    .sk-title { font-size: clamp(36px, 5.2vw, 64px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.0; color: var(--strong); max-width: 16ch; text-wrap: balance; }
+    .sk-sub { font-size: 18px; color: var(--muted); max-width: 600px; margin-top: 20px; text-wrap: pretty; }
+
+    /* INSTALL STEPS */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-radius: 16px; margin-top: 48px; overflow: hidden; }
+    .step { padding: 22px 24px; border-left: 1px solid var(--border); }
+    .step:first-child { border-left: none; }
+    .step-num { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+    .step-title { font-size: 15px; font-weight: 600; color: var(--strong); margin-top: 6px; letter-spacing: -0.01em; }
+    .step-copy { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    code, .mono { font-family: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace; }
+    .step-copy code { font-size: 12.5px; background: var(--surface-2); border-radius: 6px; padding: 1px 6px; color: var(--strong); }
+
+    /* TOOLBAR */
+    .toolbar { position: sticky; top: var(--nav-h); z-index: 8; background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .toolbar-inner { display: flex; align-items: center; gap: 16px; min-height: 64px; padding-top: 12px; padding-bottom: 12px; }
+    .tabs { display: flex; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: 100px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { font: 500 14px 'Geist', sans-serif; color: var(--muted); background: none; border: none; cursor: pointer; white-space: nowrap; height: 32px; padding: 0 14px; border-radius: 100px; display: inline-flex; align-items: center; gap: 6px; transition: color 150ms ease, background 150ms ease, box-shadow 150ms ease; }
+    .tab:hover { color: var(--strong); }
+    .tab[aria-pressed="true"] { background: var(--surface); color: var(--strong); box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04); }
+    .tab-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .search { position: relative; width: 260px; max-width: 100%; margin-left: auto; }
+    .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .search input { width: 100%; height: 36px; border: 1px solid var(--border); border-radius: 100px; font: 400 14px 'Geist', sans-serif; color: var(--strong); padding: 0 14px 0 36px; background: var(--surface); transition: border-color 150ms ease, box-shadow 150ms ease; }
+    .search input:focus { outline: none; border-color: #A3A3A3; box-shadow: 0 0 0 3px rgba(0,0,0,0.06); }
+
+    /* CARDS */
+    .panel { padding: 48px 0 112px; min-height: 50vh; }
+    .group + .group { margin-top: 56px; }
+    .group-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+    .group-title { font-size: 20px; font-weight: 600; letter-spacing: -0.03em; color: var(--strong); }
+    .group-count { font-size: 14px; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+    .card { font: inherit; text-align: left; cursor: pointer; border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; background: var(--surface); min-width: 0; display: flex; flex-direction: column; gap: 8px; transition: border-color 150ms ease, box-shadow 150ms ease, transform 160ms var(--ease-out); }
+    .card:hover { border-color: var(--border-strong); box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+    .card:active { transform: scale(0.99); }
+    .card-name { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 14px; font-weight: 600; color: var(--strong); }
+    .card-desc { font-size: 14px; color: var(--muted); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 6px; }
+    .card-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip { font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+    .card-open { font-size: 13px; font-weight: 500; color: var(--strong); white-space: nowrap; }
+    .empty { padding: 64px 0; text-align: center; color: var(--muted); font-size: 15px; }
+    .empty[hidden], .group[hidden] { display: none; }
+
+    /* VIEWER DIALOG */
+    .sheet { margin: auto; width: calc(100% - 32px); max-width: 880px; height: min(84vh, 820px); border: 1px solid var(--border); border-radius: 20px; padding: 0; background: var(--surface); color: var(--fg); box-shadow: 0 24px 64px rgba(0,0,0,0.18); flex-direction: column; overflow: hidden; }
+    .sheet[open] { display: flex; animation: sheetIn 220ms var(--ease-out); }
+    .sheet::backdrop { background: rgba(10,10,10,0.35); backdrop-filter: blur(2px); }
+    @keyframes sheetIn { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+    .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 24px 0; }
+    .sheet-title { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 18px; font-weight: 600; color: var(--strong); word-break: break-word; }
+    .sheet-desc { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.55; max-width: 64ch; }
+    .sheet-close { width: 32px; height: 32px; border-radius: 100px; border: none; cursor: pointer; background: var(--surface-2); color: var(--strong); display: grid; place-items: center; flex-shrink: 0; }
+    .sheet-close:hover { background: #E8E8E8; }
+    .sheet-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .sheet-actions { display: flex; gap: 8px; }
+    .file-select { position: relative; min-width: 0; flex: 1; max-width: 420px; }
+    .file-select select { appearance: none; -webkit-appearance: none; width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 100px; background: var(--surface); font: 500 13px 'Geist Mono', ui-monospace, monospace; color: var(--strong); padding: 0 34px 0 14px; cursor: pointer; text-overflow: ellipsis; }
+    .file-select select:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
+    .file-select svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
+    .file-one { font: 500 13px 'Geist Mono', ui-monospace, monospace; color: var(--strong); }
+    .sheet-body { flex: 1; overflow: auto; background: #FAFAFA; overscroll-behavior: contain; }
+    .code { margin: 0; padding: 20px 24px 28px; font: 400 13px/1.65 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace; color: #262626; white-space: pre-wrap; word-break: break-word; tab-size: 2; }
+    .code.loading { color: var(--muted); }
+
+    .btn-sm { height: 32px; font-size: 13px; padding: 0 14px; }
+
+    /* CTA */
+    .cta { background: var(--surface-2); border-top: 1px solid var(--border); padding: 96px 0; text-align: center; }
+    .cta-title { font-size: clamp(28px, 4vw, 44px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; color: var(--strong); max-width: 18ch; margin: 0 auto; text-wrap: balance; }
+    .cta-sub { font-size: 16px; color: var(--muted); margin: 16px auto 28px; max-width: 460px; }
+    .cta .lib-actions { justify-content: center; margin-top: 0; }
+    .cta .btn-outline { background: var(--surface); }
+    .cta .btn-outline:hover { border-color: var(--border-strong); }
+
+    /* FOOTER (matches index.html) */
+    .footer { background: var(--dark); border-top: 1px solid var(--dark-border); padding: 64px 0 32px; color: var(--dark-fg); overflow: hidden; position: relative; z-index: 10; }
+    .footer-wordmark { display: block; font-size: min(15vw, 175px); font-weight: 900; color: #fff; text-align: center; white-space: nowrap; line-height: 0.85; margin-top: 112px; margin-bottom: 8px; padding: 0 2px; letter-spacing: -0.01em; user-select: none; pointer-events: none; }
+    .footer-inner { display: grid; grid-template-columns: 1fr max-content max-content max-content; gap: 72px; margin-bottom: 56px; }
+    .footer-logo { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; text-decoration: none; color: var(--dark-fg); }
+    .footer-logo-img { width: 24px; height: 24px; border-radius: 5px; object-fit: cover; background: #fff; flex-shrink: 0; }
+    .footer-logo-text { font-size: 15px; font-weight: 500; }
+    .footer-brand-copy { font-size: 14px; color: var(--dark-muted); line-height: 1.65; max-width: 220px; }
+    .footer-col-title { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dark-muted); margin-bottom: 16px; }
+    .footer-col-links { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+    .footer-col-links a { font-size: 14px; color: var(--dark-muted); text-decoration: none; transition: color 150ms ease; }
+    .footer-col-links a:hover { color: var(--dark-fg); }
+    .footer-bottom { border-top: 1px solid var(--dark-border); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .footer-copy { font-size: 13px; color: var(--dark-muted); }
+    .footer-note { font-size: 12px; color: var(--dark-muted); opacity: 0.45; }
+
+    /* TOAST */
+    .toast {
+      /* popover="manual": reset UA popover styles so it sits in the top layer above the <dialog> */
+      inset: auto; margin: 0; border: 0; width: auto; height: auto;
+      position: fixed; bottom: 28px; left: 50%; transform: translate(-50%, 12px);
+      background: #1a1a1a; color: #fff; font: 500 13px 'Geist', sans-serif;
+      padding: 10px 16px; border-radius: 100px; box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+      opacity: 0; pointer-events: none; z-index: 9999; white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis;
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .toolbar-inner { flex-wrap: wrap; }
+      .tabs { flex-shrink: 1; max-width: 100%; }
+      .search { width: 100%; margin-left: 0; }
+    }
+    @media (max-width: 768px) {
+      :root { --nav-h: 58px; }
+      .container, .nav-inner { padding: 0 20px; }
+      .nav-links, .nav-library { display: none; }
+      .nav-actions .btn-lg { height: 36px; font-size: 13px; padding: 0 14px; }
+      .nav-hamburger { display: flex; }
+      .page-grid { display: none; }
+      .sk-hero { padding: calc(var(--nav-h) + 48px) 0 40px; }
+      .sk-sub { font-size: 16px; }
+      .steps { grid-template-columns: 1fr; margin-top: 36px; }
+      .step { border-left: none; border-top: 1px solid var(--border); padding: 18px; }
+      .step:first-child { border-top: none; }
+      .cards { grid-template-columns: 1fr; }
+      .panel { padding: 32px 0 80px; }
+      .toolbar-inner { gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+      .tab { padding: 0 12px; font-size: 13px; }
+      .sheet { width: 100%; max-width: none; height: 88vh; margin: auto 0 0; border-radius: 20px 20px 0 0; border-bottom: none; }
+      @keyframes sheetIn { from { transform: translateY(24px); opacity: 0; } }
+      .sheet-head { padding: 20px 20px 0; }
+      .sheet-bar { padding: 14px 20px; }
+      .file-select { max-width: none; flex-basis: 100%; }
+      .sheet-desc { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .code { padding: 16px 20px calc(24px + env(safe-area-inset-bottom)); font-size: 12px; }
+      .cta { padding: 72px 0; }
+      .footer { padding: 48px 0 24px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .footer-wordmark { margin-top: 64px; }
+    }
+    @media (max-width: 480px) {
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+      .sk-title { font-size: clamp(32px, 10vw, 40px); }
+      .nav-actions .btn-lg { padding: 0 12px; font-size: 12px; }
+    }
+    @media (max-width: 400px) { .nav-logo-text { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-grid" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="./index.html" class="nav-logo">
+      <img src="./THUMBNAIL.jpg" alt="Contentify" class="nav-logo-img">
+      <span class="nav-logo-text">Contentify</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="./index.html#features">Features</a></li>
+      <li><a href="./index.html#categories">Content Library</a></li>
+      <li><a href="./index.html#person-gen">Person Generator</a></li>
+      <li><a href="./index.html#how">How it works</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="./library.html" class="nav-library">Browse library</a>
+      <a href="https://www.figma.com/community/plugin/1631081710858656620/contentify" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+        <svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 7C5 5.9 5.9 5 7 5C8.1 5 9 5.9 9 7C9 8.1 8.1 9 7 9C5.9 9 5 8.1 5 7Z" fill="#1ABCFE"/><path d="M1 11C1 9.9 1.9 9 3 9H5V11C5 12.1 4.1 13 3 13C1.9 13 1 12.1 1 11Z" fill="#0ACF83"/><path d="M5 1V5H7C8.1 5 9 4.1 9 3C9 1.9 8.1 1 7 1H5Z" fill="#FF7262"/><path d="M1 3C1 4.1 1.9 5 3 5H5V1H3C1.9 1 1 1.9 1 3Z" fill="#F24E1E"/><path d="M1 7C1 8.1 1.9 9 3 9H5V5H3C1.9 5 1 5.9 1 7Z" fill="#A259FF"/></svg>
+        Get the Figma Plugin
+      </a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <ul>
+    <li><a href="./index.html#features">Features</a></li>
+    <li><a href="./index.html#categories">Content Library</a></li>
+    <li><a href="./index.html#person-gen">Person Generator</a></li>
+    <li><a href="./index.html#how">How it works</a></li>
+    <li class="nav-drawer-sep"><a href="./library.html">Browse full library →</a></li>
+  </ul>
+</div>
+
+<main>
+  <header class="sk-hero">
+    <div class="container">
+      <p class="eyebrow">Claude skills</p>
+      <h1 class="sk-title">The skills I use with Claude</h1>
+      <p class="sk-sub">Instructions I wrote to make Claude better at design, motion and security work. Read any of them here, copy what you need, or download the whole skill.</p>
+      <div class="steps">
+        <div class="step">
+          <p class="step-num">01</p>
+          <p class="step-title">Pick a skill</p>
+          <p class="step-copy">Open it to read every file before you use it.</p>
+        </div>
+        <div class="step">
+          <p class="step-num">02</p>
+          <p class="step-title">Download or copy</p>
+          <p class="step-copy">Get the .zip, or copy <code>SKILL.md</code> if it's a single file.</p>
+        </div>
+        <div class="step">
+          <p class="step-num">03</p>
+          <p class="step-title">Add it to Claude</p>
+          <p class="step-copy">Unzip into <code>~/.claude/skills/</code>, or upload the .zip in Claude's skill settings.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar" id="skills">
+    <div class="container toolbar-inner">
+      <div class="tabs" role="group" aria-label="Filter by category" id="tabs"></div>
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="search" placeholder="Search skills" aria-label="Search skills" autocomplete="off">
+      </label>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="panel">
+      <div id="groups"></div>
+      <p class="empty" id="empty" hidden>No skills match your search.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a href="./index.html" class="footer-logo">
+          <img src="./THUMBNAIL.jpg" alt="Contentify" class="footer-logo-img">
+          <span class="footer-logo-text">Contentify</span>
+        </a>
+        <p class="footer-brand-copy">Real West African content for Figma designers. Built in Ghana, used across Africa.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Product</p>
+        <ul class="footer-col-links">
+          <li><a href="https://www.figma.com/community/plugin/1631081710858656620/contentify" target="_blank" rel="noopener">Figma Plugin</a></li>
+          <li><a href="./index.html#person-gen">Person Generator</a></li>
+          <li><a href="./library.html">Content Library</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Resources</p>
+        <ul class="footer-col-links">
+          <li><a href="./index.html#how">How it works</a></li>
+          <li><a href="./index.html#faq">FAQ</a></li>
+          <li><a href="./index.html#request">Request a category</a></li>
+          <li><a href="./skills.html">Claude Skills</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Legal</p>
+        <ul class="footer-col-links">
+          <li><a href="./privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Contentify. Built by Francis Fara</span>
+      <span class="footer-note">All generated data is synthetic. Not for official use.</span>
+    </div>
+    <span class="footer-wordmark" aria-hidden="true">CONTENTIFY</span>
+  </div>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-head">
+    <div>
+      <h3 class="sheet-title" id="sheet-title"></h3>
+      <p class="sheet-desc" id="sheet-desc"></p>
+    </div>
+    <button type="button" class="sheet-close" id="sheet-close" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="sheet-bar">
+    <div class="file-select" id="file-wrap">
+      <select id="file" aria-label="File"></select>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="copy">Copy file</button>
+      <a class="btn btn-primary btn-sm" id="download" download>Download .zip</a>
+    </div>
+  </div>
+  <div class="sheet-body" id="sheet-body"><pre class="code" id="code"></pre></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
+
+<script src="./skills/data.js"></script>
+<script src="./skills/skills.js"></script>
+</body>
+</html>
