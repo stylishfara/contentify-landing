@@ -254,8 +254,9 @@
   var doc = $('d-doc');
 
   function installCmd(s) {
-    return 'mkdir -p ~/.claude/skills && curl -fsSL ' + SITE + '/skills/zip/' + s.slug + '.zip -o /tmp/' + s.slug +
-      '.zip && unzip -oq /tmp/' + s.slug + '.zip -d ~/.claude/skills';
+    // Platform-neutral: unpacks a <slug>/ folder into whatever skills folder you run it in.
+    return 'curl -fsSL ' + SITE + '/skills/zip/' + s.slug + '.zip -o ' + s.slug + '.zip && unzip -oq ' + s.slug +
+      '.zip && rm ' + s.slug + '.zip';
   }
 
   function show(path) {
