@@ -20,6 +20,35 @@
     return './skills/files/' + encodeURIComponent(slug) + '/' + p.split('/').map(encodeURIComponent).join('/');
   }
   function zipUrl(slug) { return './skills/zip/' + encodeURIComponent(slug) + '.zip'; }
+  // One gradient per skill, assigned in list order so neighbours never match.
+  var PALETTE = [
+    ['#A5B4FC', '#6366F1', '#312E81'], // indigo
+    ['#FDA4AF', '#F43F5E', '#881337'], // rose
+    ['#6EE7B7', '#10B981', '#064E3B'], // emerald
+    ['#FCD34D', '#F59E0B', '#78350F'], // amber
+    ['#7DD3FC', '#0EA5E9', '#0C4A6E'], // sky
+    ['#D8B4FE', '#A855F7', '#581C87'], // purple
+    ['#FDBA74', '#F97316', '#7C2D12'], // orange
+    ['#5EEAD4', '#14B8A6', '#134E4A'], // teal
+    ['#F9A8D4', '#EC4899', '#831843'], // pink
+    ['#BEF264', '#84CC16', '#365314'], // lime
+    ['#93C5FD', '#3B82F6', '#1E3A8A'], // blue
+    ['#FCA5A5', '#EF4444', '#7F1D1D'], // red
+    ['#67E8F9', '#06B6D4', '#164E63'], // cyan
+    ['#C4B5FD', '#8B5CF6', '#4C1D95']  // violet
+  ];
+  function tile(s, cls) {
+    var t = el('span', cls || 'd-icon', s.name.charAt(0));
+    t.setAttribute('aria-hidden', 'true');
+    paint(t, s);
+    return t;
+  }
+  function paint(node, s) {
+    var c = PALETTE[D.skills.indexOf(s) % PALETTE.length];
+    node.style.setProperty('--c1', c[0]);
+    node.style.setProperty('--c2', c[1]);
+    node.style.setProperty('--c3', c[2]);
+  }
   function bySlug(slug) { return D.skills.filter(function (s) { return s.slug === slug; })[0]; }
 
   // ── Nav ───────────────────────────────────────────────
@@ -202,9 +231,7 @@
     var c = el('a', 'card');
     c.href = '#' + s.slug;
     var top = el('div', 'card-top');
-    var icon = el('span', 'd-icon', s.name.charAt(0));
-    icon.setAttribute('aria-hidden', 'true');
-    top.appendChild(icon);
+    top.appendChild(tile(s));
     var titles = el('div', 'card-titles');
     titles.appendChild(el('span', 'card-name', s.name));
     var bits = [s.author || 'Francis Fara', plural(s.files.length, 'file')];
@@ -286,6 +313,7 @@
     document.title = s.name + ' — Skills';
     $('crumb-name').textContent = s.name;
     $('d-icon').textContent = s.name.charAt(0);
+    paint($('d-icon'), s);
     $('d-name').textContent = s.name;
     var meta = $('d-meta');
     meta.textContent = '';
@@ -329,7 +357,7 @@
       var li = el('li', 'rel-item');
       var a = el('a');
       a.href = '#' + x.slug;
-      a.appendChild(el('span', 'd-icon', x.name.charAt(0)));
+      a.appendChild(tile(x));
       var body = el('span', 'rel-body');
       body.appendChild(el('span', 'rel-name', x.name));
       body.appendChild(el('span', 'rel-desc', x.description));
