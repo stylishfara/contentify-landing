@@ -43,6 +43,18 @@
     drawer.setAttribute('aria-hidden', !open);
   });
 
+  // ── Download-all buttons (zips built by scripts/build-library-zips.mjs) ──
+  var ZIPS = window.LIBRARY_ZIPS || {};
+  function mb(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  document.querySelectorAll('.dl-all').forEach(function (a) {
+    var z = ZIPS[a.dataset.zip];
+    if (!z) { a.hidden = true; return; }
+    a.href = './' + z.file;
+    a.setAttribute('download', z.file.split('/').pop());
+    a.appendChild(el('span', 'dl-size', '· ' + mb(z.bytes)));
+    a.addEventListener('click', function () { showToast('Downloading ' + z.count + ' ' + (a.dataset.zip === 'text' ? 'lists' : 'files')); });
+  });
+
   // ── Toast + copy ──────────────────────────────────────
   var toast = $('toast');
   var toastTimer;

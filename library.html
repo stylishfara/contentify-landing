@@ -210,7 +210,10 @@
     /* PANELS */
     .panel { padding: 48px 0 112px; min-height: 60vh; }
     .panel[hidden] { display: none; }
-    .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .panel-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .panel-note { margin-top: 4px; }
+    .dl-all { flex-shrink: 0; }
+    .dl-all .dl-size { color: var(--muted); font-weight: 500; }
     .panel-title { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; color: var(--strong); }
     .panel-note { font-size: 14px; color: var(--muted); }
     .empty { padding: 64px 0; text-align: center; color: var(--muted); font-size: 15px; }
@@ -372,7 +375,7 @@
       .grid-icons { grid-template-columns: repeat(4, 1fr); }
       .lists { grid-template-columns: 1fr; }
       .panel { padding: 32px 0 80px; }
-      .panel-head { flex-direction: column; gap: 4px; margin-bottom: 20px; }
+      .panel-head { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
       .toolbar-inner { gap: 10px; padding-top: 10px; padding-bottom: 10px; }
       .tab { padding: 0 12px; font-size: 13px; }
       .seg button { padding: 0 10px; }
@@ -497,14 +500,24 @@
 
   <div class="container">
     <section class="panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Text data</h2>
+          <p class="panel-note">Every list for Ghana and Nigeria. The download has a CSV per list plus one spreadsheet per country.</p>
+        </div>
+        <a class="btn btn-outline btn-sm dl-all" data-zip="text" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Download all as CSV</span></a>
+      </div>
       <div id="text-groups"></div>
       <p class="empty" id="text-empty" hidden>No lists match your search.</p>
     </section>
 
     <section class="panel" id="panel-avatars" role="tabpanel" aria-labelledby="tab-avatars" hidden>
       <div class="panel-head">
+        <div>
         <h2 class="panel-title">Avatars</h2>
         <p class="panel-note">Synthetic portraits, no real people. Free to download.</p>
+        </div>
+        <a class="btn btn-outline btn-sm dl-all" data-zip="avatars" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Download all</span></a>
       </div>
       <div class="grid grid-avatars" id="grid-avatars"></div>
       <p class="empty" id="avatars-empty" hidden>No avatars match your search.</p>
@@ -512,8 +525,11 @@
 
     <section class="panel" id="panel-food" role="tabpanel" aria-labelledby="tab-food" hidden>
       <div class="panel-head">
+        <div>
         <h2 class="panel-title">Food</h2>
         <p class="panel-note">Ghanaian and Nigerian dishes. Free to download.</p>
+        </div>
+        <a class="btn btn-outline btn-sm dl-all" data-zip="food" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Download all</span></a>
       </div>
       <div class="grid grid-food" id="grid-food"></div>
       <p class="empty" id="food-empty" hidden>No dishes match your search.</p>
@@ -521,8 +537,11 @@
 
     <section class="panel" id="panel-icons" role="tabpanel" aria-labelledby="tab-icons" hidden>
       <div class="panel-head">
+        <div>
         <h2 class="panel-title">Avatar icons</h2>
         <p class="panel-note">Vector placeholders in 10 colours. Download as SVG.</p>
+        </div>
+        <a class="btn btn-outline btn-sm dl-all" data-zip="icons" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Download all</span></a>
       </div>
       <div class="grid grid-icons" id="grid-icons"></div>
       <p class="empty" id="icons-empty" hidden>No icons match your search.</p>
@@ -609,6 +628,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
 
 <script src="./library/data.js"></script>
+<script src="./library/zip/manifest.js"></script>
 <script src="./library/library.js"></script>
 </body>
 </html>
